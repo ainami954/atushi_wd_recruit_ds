@@ -1,0 +1,562 @@
+<!doctype html>
+<!--
+================================================================================
+  問い合わせフォーム（Akira Inami Web Design）— Claude Code への引き継ぎメモ
+================================================================================
+  ■ 置き場所
+    - このファイル        → /contact/index.html
+    - contact-thanks.html → /contact/thanks/index.html
+    （サイト：https://portfolio-atushi-wd.netlify.app/ ／ Netlifyでホスティング）
+
+  ■ 送信の仕組み（Netlify Forms）
+    - <form name="contact" data-netlify="true" netlify-honeypot="bot-field"
+       method="POST" action="/contact/thanks/">
+    - 静的HTMLなので、Netlifyがビルド時にフォームを自動で検出する。
+      もしReactなどでページを組み直す場合は、フォームを検出させるために、
+      同じ項目のフォームを静的HTMLにも置くこと（Netlifyの公式手順どおり）。
+    - スパム対策：見えない入力欄「bot-field」（ハニーポット）。
+    - 通知の送り先メールは Netlify の管理画面（Forms → Form notifications）で設定する。
+      ページ上にはメールアドレスを出さない。
+    - 自動返信メールはない前提。ボタンの下に「送信後、確認のメールは届きません」と書いている。
+      自動返信を設定する場合は、その一文を書き換えること。
+
+  ■ 入力チェック（このファイル下部のJavaScript）
+    - JavaScriptが動く場合：独自のチェックをする（ブラウザ標準の吹き出しは使わない）。
+      エラーは項目の下に文章で出し、フォームの上にも件数と一覧を出して、そこへフォーカスを移す。
+      問題がなければボタンを「送信しています…」にして、通常の送信を行う。
+    - JavaScriptが動かない場合：required 属性によるブラウザ標準のチェックで送信される。
+    - 「ご希望の返信方法」で Instagram DM を選ぶと、InstagramのIDが必須になる（JavaScriptで切り替え）。
+
+  ■ デザイン
+    - Akira Inami Design System（ネイビー #293e53 × ホワイト、角丸0）に合わせている。
+    - 書体：英数字は Lexend／Young Serif／Gilda Display、日本語は Noto Sans JP／Noto Serif JP。
+      すべて Google Fonts から読み込む。デザインシステムの元のフォントファイルは使っていない。
+    - アイコン：Lucide の形を、インラインSVGで直接描いている（外部からは読み込まない）。
+    - スマホ（幅375px）が基準。PCでもフォームは1カラムのまま、幅は約620px。
+
+  ■ 公開前に確認してほしいこと
+    - 実際にテスト送信して、Netlify の Forms 画面に届くかどうか
+    - 送信後に /contact/thanks/ が表示されるかどうか
+    - iPhoneで入力欄をタップしたときに、画面が拡大されないこと（入力欄の文字は16px）
+================================================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ご相談・お問い合わせ｜Akira Inami Web Design</title>
+<meta name="description" content="新潟市江南区のWebデザイナー、Akira Inami Web Designへのご相談・お問い合わせはこちら。ご相談は無料です。「話だけ聞いてみたい」でも大丈夫です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&amp;family=Lexend:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500&amp;family=Young+Serif&amp;display=swap">
+<style>
+  :root {
+    --navy-800: #293e53;
+    --navy-600: #3d4f62;
+    --slate-200: #d3d7dd;
+    --mist: #e8ebef;
+    --paper: #f6f7f9;
+    --white: #ffffff;
+    --ink: #1d2430;
+    --ink-2: #3b4250;
+    --ink-3: #6b7280;
+    --danger: #a3473f;
+    --danger-bg: #fdf7f6;
+    --focus-ring: rgba(41, 62, 83, .18);
+    --danger-ring: rgba(163, 71, 63, .18);
+    --font-sans: "Lexend", "Noto Sans JP", system-ui, sans-serif;
+    --font-serif: "Young Serif", "Noto Serif JP", Georgia, serif;
+    --font-caps: "Gilda Display", Georgia, serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    background: var(--white); color: var(--ink);
+    font-family: var(--font-sans); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg.icon { display: block; flex: none; }
+  a { color: var(--navy-800); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--navy-600); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--navy-800); outline-offset: 3px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* ヘッダー */
+  .site-header { border-bottom: 1px solid var(--mist); }
+  .site-header__inner {
+    max-width: 1120px; margin: 0 auto; padding: 0 20px; min-height: 60px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px;
+  }
+  .brand {
+    font-family: var(--font-caps); font-size: 15px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--navy-800); text-decoration: none; line-height: 1.2; padding: 12px 0;
+  }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 13px; font-weight: 500; }
+
+  main { flex: 1 0 auto; }
+  .container { max-width: 660px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) 20px 64px; }
+
+  /* 導入 */
+  .eyebrow { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .22em; line-height: 1.3; color: var(--navy-800); }
+  .page-title {
+    margin: 10px 0 0; font-family: var(--font-serif); font-weight: 500;
+    font-size: clamp(26px, 7vw, 36px); line-height: 1.35; letter-spacing: .02em; color: var(--ink);
+  }
+  .lead { margin: 16px 0 0; font-size: 15px; line-height: 1.8; color: var(--ink-2); }
+  .points { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .points li {
+    flex: 1 1 180px; display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px; border: 1px solid var(--slate-200);
+    font-size: 15px; font-weight: 500; line-height: 1.6;
+  }
+  .points li .icon { color: var(--navy-800); margin-top: 1px; }
+
+  /* 送信したあとの流れ */
+  .flow { margin-top: 32px; padding: 20px; background: var(--paper); border-top: 3px solid var(--navy-800); }
+  .flow h2 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.5; }
+  .flow ol { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .flow li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .flow__num {
+    flex: none; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+    color: var(--navy-800); font-size: 18px; font-weight: 700; line-height: 1;
+  }
+  .flow li > span:last-child { padding-top: 2px; }
+
+  /* フォーム */
+  .form { margin-top: 40px; display: flex; flex-direction: column; gap: 28px; }
+  .field { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .label { display: flex; align-items: center; gap: 8px; padding: 0; font-size: 15px; font-weight: 700; line-height: 1.6; }
+  legend.label { margin-bottom: 8px; }
+  .badge { font-size: 12px; font-weight: 700; line-height: 1; padding: 4px 6px; }
+  .badge--required { background: var(--navy-800); color: var(--white); }
+  .badge--optional { background: var(--mist); color: var(--ink-2); }
+  .hint { margin: -2px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+  legend + .hint { margin: -4px 0 2px; }
+
+  .input {
+    display: block; width: 100%; min-height: 52px; margin: 0; padding: 12px 14px;
+    font: inherit; font-size: 16px; /* iPhoneで入力時に拡大されないよう16px以上 */
+    line-height: 1.5; color: var(--ink); background: var(--white);
+    border: 1px solid var(--ink-3); border-radius: 0; outline: none;
+    -webkit-appearance: none; appearance: none;
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
+  }
+  .input::placeholder { color: var(--ink-3); opacity: 1; }
+  .input:hover { border-color: var(--navy-800); }
+  .input:focus { border-color: var(--navy-800); box-shadow: 0 0 0 1px var(--navy-800), 0 0 0 5px var(--focus-ring); }
+  .input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); background: var(--danger-bg); }
+  .input[aria-invalid="true"]:focus { box-shadow: 0 0 0 1px var(--danger), 0 0 0 5px var(--danger-ring); }
+  textarea.input { min-height: 140px; resize: vertical; }
+  .select-wrap { position: relative; }
+  select.input { padding-right: 44px; cursor: pointer; }
+  .select-wrap .icon { position: absolute; right: 14px; top: 16px; pointer-events: none; color: var(--navy-800); }
+
+  .radio, .check { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--navy-800); cursor: pointer; }
+  .check { width: 22px; height: 22px; }
+
+  .options { display: flex; flex-wrap: wrap; gap: 10px; }
+  .option {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px;
+    border: 1px solid var(--ink-3); background: var(--white); cursor: pointer;
+    font-size: 15px; font-weight: 500; line-height: 1.4;
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
+  }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .card {
+    display: flex; align-items: flex-start; gap: 12px; min-height: 64px; padding: 18px 16px;
+    border: 1px solid var(--ink-3); background: var(--white); cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
+  }
+  .card .radio { margin-top: 2px; }
+  .card__text { display: flex; flex-direction: column; gap: 2px; }
+  .card__title { font-size: 15px; font-weight: 500; line-height: 1.6; }
+  .card__note { font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+  .option:hover, .card:hover { border-color: var(--navy-800); }
+  .option:has(input:checked), .card:has(input:checked) {
+    border-color: var(--navy-800); box-shadow: inset 0 0 0 1px var(--navy-800); background: var(--paper);
+  }
+  .option:has(input:focus-visible), .card:has(input:focus-visible) {
+    box-shadow: inset 0 0 0 1px var(--navy-800), 0 0 0 4px var(--focus-ring);
+  }
+  .field.is-invalid .card { border-color: var(--danger); }
+
+  .agree { border-top: 1px solid var(--mist); padding-top: 20px; }
+  .agree__label { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 2px; cursor: pointer; }
+  .agree__text { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 15px; line-height: 1.6; }
+  .agree.is-invalid .check { outline: 2px solid var(--danger); outline-offset: 2px; }
+
+  .error {
+    margin: 0; display: flex; align-items: flex-start; gap: 6px;
+    font-size: 14px; font-weight: 500; line-height: 1.6; color: var(--danger);
+  }
+  .error .icon { margin-top: 3px; }
+  .error[hidden] { display: none; }
+
+  .summary { padding: 18px; border: 2px solid var(--danger); background: var(--danger-bg); }
+  .summary[hidden] { display: none; }
+  .summary:focus { outline: 3px solid var(--danger); outline-offset: 3px; }
+  .summary__title { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--danger); }
+  .summary ul { margin: 8px 0 0; padding: 0 0 0 1.4em; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.6; }
+  .summary a { color: var(--danger); }
+
+  .submit-area { margin-top: 4px; display: flex; flex-direction: column; gap: 12px; }
+  .submit {
+    width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 0 20px; border: 0; border-radius: 0; background: var(--navy-800); color: var(--white);
+    font-family: inherit; font-size: 16px; font-weight: 700; letter-spacing: .04em; cursor: pointer;
+    transition: background-color .15s;
+  }
+  .submit:hover { background: var(--navy-600); }
+  .submit[aria-disabled="true"] { background: var(--navy-600); cursor: progress; }
+  .submit .spinner { display: none; animation: spin 1s linear infinite; }
+  .submit[aria-disabled="true"] .spinner { display: block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .submit .spinner { animation: none; } }
+  .submit-note { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); text-align: center; }
+
+  /* 個人情報・ほかの連絡手段 */
+  .privacy { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--slate-200); }
+  .privacy h2 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.5; }
+  .privacy p { margin: 8px 0 0; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+  .dm { margin-top: 32px; padding: 20px; background: var(--paper); display: flex; flex-direction: column; gap: 14px; }
+  .dm__row { display: flex; align-items: flex-start; gap: 12px; }
+  .dm__row .icon { color: var(--navy-800); margin-top: 2px; }
+  .dm__text { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.7; }
+  .dm__links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px;
+    border: 1px solid var(--navy-800); background: var(--white); color: var(--navy-800);
+    text-decoration: none; font-size: 14px; font-weight: 700;
+  }
+  .btn-outline:hover { background: var(--paper); color: var(--navy-800); }
+  .dm__account { font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+
+  /* フッター */
+  .site-footer { background: var(--navy-800); color: var(--white); }
+  .site-footer__inner {
+    max-width: 1120px; margin: 0 auto; padding: 32px 20px;
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px;
+  }
+  .site-footer__name { margin: 0; font-family: var(--font-caps); font-size: 16px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.3; }
+  .site-footer__place { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, .82); }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--white); }
+  .site-footer a:hover { color: rgba(255, 255, 255, .82); }
+  .site-footer a:focus-visible { outline-color: var(--white); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="https://portfolio-atushi-wd.netlify.app/">Akira Inami Web Design</a>
+    <a class="back-link" href="https://portfolio-atushi-wd.netlify.app/">
+      <svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      制作例を見る
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <p class="eyebrow">CONTACT</p>
+    <h1 class="page-title">ご相談・お問い合わせ</h1>
+    <p class="lead">ホームページや求人ページのこと、お気軽にご相談ください。<br>「頼むかまだわからない」「話だけ聞いてみたい」でも大丈夫です。</p>
+
+    <ul class="points">
+      <li>
+        <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        <span>ご相談は無料です</span>
+      </li>
+      <li>
+        <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>3営業日以内に、井波本人がお返事します</span>
+      </li>
+      <li>
+        <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>しつこい営業はしません</span>
+      </li>
+    </ul>
+
+    <section class="flow" aria-labelledby="flow-title">
+      <h2 id="flow-title">送信したあとの流れ</h2>
+      <ol>
+        <li><span class="flow__num" aria-hidden="true">1.</span><span>このフォームから、ご相談内容を送信</span></li>
+        <li><span class="flow__num" aria-hidden="true">2.</span><span>3営業日以内に、井波本人がお返事します（メールまたはInstagram DM）</span></li>
+        <li><span class="flow__num" aria-hidden="true">3.</span><span>やりとりの中で、ご予算や詳しい内容をうかがいます</span></li>
+      </ol>
+    </section>
+
+    <form class="form" id="contact-form" name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="visually-hidden" aria-hidden="true">
+        <label>この欄は入力しないでください<input name="bot-field" tabindex="-1" autocomplete="off"></label>
+      </p>
+
+      <div class="summary" id="error-summary" role="alert" tabindex="-1" hidden>
+        <p class="summary__title">
+          <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          <span>入力内容をご確認ください（<span id="error-count">0</span>件）</span>
+        </p>
+        <ul id="error-list"></ul>
+      </div>
+
+      <!-- 1 お名前 -->
+      <div class="field" data-field="name">
+        <label class="label" for="f-name">お名前<span class="badge badge--required">必須</span></label>
+        <input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="例：新潟 花子" required aria-describedby="name-error">
+        <p class="error" id="name-error" hidden></p>
+      </div>
+
+      <!-- 2 お店の名前・屋号 -->
+      <div class="field">
+        <label class="label" for="f-shop">お店の名前・屋号<span class="badge badge--optional">任意</span></label>
+        <p class="hint" id="shop-hint">開業前で決まっていなければ空欄でOKです</p>
+        <input class="input" id="f-shop" name="shop" type="text" autocomplete="organization" aria-describedby="shop-hint">
+      </div>
+
+      <!-- 3 メールアドレス -->
+      <div class="field" data-field="email">
+        <label class="label" for="f-email">メールアドレス<span class="badge badge--required">必須</span></label>
+        <input class="input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="例：info@example.com" required aria-describedby="email-error">
+        <p class="error" id="email-error" hidden></p>
+      </div>
+
+      <!-- 4 InstagramのID（返信方法がInstagram DMのときは必須） -->
+      <div class="field" data-field="instagram">
+        <label class="label" for="f-ig">InstagramのID<span class="badge badge--optional" id="ig-badge">任意</span></label>
+        <p class="hint" id="ig-hint">DMでのやりとりを希望する方は入力してください</p>
+        <input class="input" id="f-ig" name="instagram" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例：@example_shop" aria-describedby="ig-hint ig-error">
+        <p class="error" id="ig-error" hidden></p>
+      </div>
+
+      <!-- 5 ご希望の返信方法 -->
+      <fieldset class="field">
+        <legend class="label">ご希望の返信方法<span class="badge badge--required">必須</span></legend>
+        <div class="options">
+          <label class="option"><input class="radio" type="radio" name="reply" value="メール" checked>メール</label>
+          <label class="option"><input class="radio" type="radio" name="reply" value="Instagram DM">Instagram DM</label>
+        </div>
+      </fieldset>
+
+      <!-- 6 ご相談の種類 -->
+      <fieldset class="field" data-field="type" aria-describedby="type-hint type-error">
+        <legend class="label">ご相談の種類<span class="badge badge--required">必須</span></legend>
+        <p class="hint" id="type-hint">いちばん近いものを1つお選びください</p>
+        <div class="cards">
+          <label class="card">
+            <input class="radio" type="radio" name="type" id="type-new" value="これから開業するお店のホームページ" required>
+            <span class="card__text"><span class="card__title">これから開業するお店のホームページ</span></span>
+          </label>
+          <label class="card">
+            <input class="radio" type="radio" name="type" value="求人ページ">
+            <span class="card__text"><span class="card__title">求人ページ</span></span>
+          </label>
+          <label class="card">
+            <input class="radio" type="radio" name="type" value="今あるホームページについて">
+            <span class="card__text"><span class="card__title">今あるホームページについて</span></span>
+          </label>
+          <label class="card">
+            <input class="radio" type="radio" name="type" value="まだ決まっていない・話だけ聞きたい">
+            <span class="card__text">
+              <span class="card__title">まだ決まっていない・話だけ聞きたい</span>
+              <span class="card__note">頼むかどうかは、あとで決めて大丈夫です</span>
+            </span>
+          </label>
+        </div>
+        <p class="error" id="type-error" hidden></p>
+      </fieldset>
+
+      <!-- 7 業種 -->
+      <div class="field">
+        <label class="label" for="f-industry">業種<span class="badge badge--optional">任意</span></label>
+        <input class="input" id="f-industry" name="industry" type="text" placeholder="例：カフェ、美容室、整体院">
+      </div>
+
+      <!-- 8 公開したい時期 -->
+      <div class="field">
+        <label class="label" for="f-timing">公開したい時期<span class="badge badge--optional">任意</span></label>
+        <div class="select-wrap">
+          <select class="input" id="f-timing" name="timing">
+            <option value="">選択してください</option>
+            <option value="1か月以内">1か月以内</option>
+            <option value="2〜3か月以内">2〜3か月以内</option>
+            <option value="半年以内">半年以内</option>
+            <option value="未定">未定</option>
+          </select>
+          <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+
+      <!-- 9 ご相談内容 -->
+      <div class="field">
+        <label class="label" for="f-message">ご相談内容<span class="badge badge--optional">任意</span></label>
+        <textarea class="input" id="f-message" name="message" rows="5" placeholder="例：4月に2号店をオープン予定で、お店の紹介ページがほしいです"></textarea>
+      </div>
+
+      <!-- 10 個人情報の取り扱いに同意する -->
+      <div class="field agree" data-field="agree">
+        <label class="agree__label">
+          <input class="check" type="checkbox" id="f-agree" name="agree" value="同意する" required aria-describedby="agree-error">
+          <span class="agree__text"><span><a href="#privacy">個人情報の取り扱い</a>に同意する</span><span class="badge badge--required">必須</span></span>
+        </label>
+        <p class="error" id="agree-error" hidden></p>
+      </div>
+
+      <div class="submit-area">
+        <button class="submit" id="submit" type="submit">
+          <svg class="icon spinner" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+          <span id="submit-label">この内容で送信する</span>
+        </button>
+        <p class="submit-note">送信後、確認のメールは届きません。3営業日以内にお返事します</p>
+      </div>
+    </form>
+
+    <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">個人情報の取り扱い</h2>
+      <p>いただいた情報は、ご相談へのお返事とその後のやりとりにのみ使用し、ご本人の同意なく第三者に提供することはありません。</p>
+    </section>
+
+    <section class="dm" aria-labelledby="dm-title">
+      <div class="dm__row">
+        <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        <p class="dm__text" id="dm-title">フォームが苦手な方は、InstagramのDMからでも大丈夫です</p>
+      </div>
+      <div class="dm__links">
+        <a class="btn-outline" href="https://www.instagram.com/inami_web_niigata/" target="_blank" rel="noopener">
+          InstagramでDMを送る
+          <svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          <span class="visually-hidden">（新しいタブで開きます）</span>
+        </a>
+        <span class="dm__account">リンク先：<a href="https://www.instagram.com/inami_web_niigata/" target="_blank" rel="noopener">@inami_web_niigata</a></span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <p class="site-footer__name">Akira Inami Web Design</p>
+      <p class="site-footer__place">新潟市江南区</p>
+    </div>
+    <a href="https://portfolio-atushi-wd.netlify.app/">ポートフォリオ（制作例）を見る</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  form.noValidate = true; // JSが動くときは独自チェックにする（動かないときは required が効く）
+
+  var $ = function (id) { return document.getElementById(id); };
+  var name = $('f-name'), email = $('f-email'), ig = $('f-ig'), agree = $('f-agree');
+  var igBadge = $('ig-badge'), igHint = $('ig-hint');
+  var summary = $('error-summary'), list = $('error-list'), count = $('error-count');
+  var submit = $('submit'), submitLabel = $('submit-label');
+  var attempted = false, sending = false;
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var ERROR_ICON = '<svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
+
+  function replyMethod() {
+    var r = form.querySelector('input[name="reply"]:checked');
+    return r ? r.value : 'メール';
+  }
+  function typeChecked() {
+    return !!form.querySelector('input[name="type"]:checked');
+  }
+
+  // 返信方法が Instagram DM のときは InstagramのID を必須にする
+  function syncIgRequired() {
+    var required = replyMethod() === 'Instagram DM';
+    ig.required = required;
+    igBadge.textContent = required ? '必須' : '任意';
+    igBadge.className = 'badge ' + (required ? 'badge--required' : 'badge--optional');
+    igHint.textContent = required ? 'Instagram DMでのお返事をご希望の場合は必須です' : 'DMでのやりとりを希望する方は入力してください';
+  }
+
+  function validate() {
+    var errors = [];
+    if (!name.value.trim()) errors.push({ key: 'name', label: 'お名前', target: 'f-name', msg: 'お名前を入力してください' });
+    if (!email.value.trim()) errors.push({ key: 'email', label: 'メールアドレス', target: 'f-email', msg: 'メールアドレスを入力してください' });
+    else if (!EMAIL_RE.test(email.value.trim())) errors.push({ key: 'email', label: 'メールアドレス', target: 'f-email', msg: 'メールアドレスの形式をご確認ください（例：info@example.com）' });
+    if (replyMethod() === 'Instagram DM' && !ig.value.trim()) errors.push({ key: 'ig', label: 'InstagramのID', target: 'f-ig', msg: 'Instagram DMでのお返事をご希望の場合は、InstagramのIDを入力してください' });
+    if (!typeChecked()) errors.push({ key: 'type', label: 'ご相談の種類', target: 'type-new', msg: 'ご相談の種類を1つお選びください' });
+    if (!agree.checked) errors.push({ key: 'agree', label: '個人情報の取り扱い', target: 'f-agree', msg: '「個人情報の取り扱い」をご確認のうえ、チェックを入れてください' });
+    return errors;
+  }
+
+  var FIELDS = {
+    name: { input: name, error: 'name-error' },
+    email: { input: email, error: 'email-error' },
+    ig: { input: ig, error: 'ig-error' },
+    type: { group: form.querySelector('[data-field="type"]'), error: 'type-error' },
+    agree: { input: agree, group: form.querySelector('[data-field="agree"]'), error: 'agree-error' }
+  };
+
+  function render(errors) {
+    var byKey = {};
+    errors.forEach(function (e) { byKey[e.key] = e; });
+
+    Object.keys(FIELDS).forEach(function (key) {
+      var f = FIELDS[key], e = byKey[key], el = $(f.error);
+      if (f.input) f.input.setAttribute('aria-invalid', e ? 'true' : 'false');
+      if (f.group) f.group.classList.toggle('is-invalid', !!e);
+      if (e) { el.innerHTML = ERROR_ICON + '<span></span>'; el.lastChild.textContent = e.msg; el.hidden = false; }
+      else { el.hidden = true; el.textContent = ''; }
+    });
+
+    list.textContent = '';
+    errors.forEach(function (e) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + e.target;
+      a.textContent = e.label + '：' + e.msg;
+      a.addEventListener('click', function (ev) { ev.preventDefault(); var t = $(e.target); if (t) t.focus(); });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    count.textContent = String(errors.length);
+    summary.hidden = errors.length === 0;
+  }
+
+  form.addEventListener('change', function (ev) {
+    if (ev.target && ev.target.name === 'reply') syncIgRequired();
+    if (attempted) render(validate());
+  });
+  form.addEventListener('input', function () {
+    if (attempted) render(validate());
+  });
+
+  form.addEventListener('submit', function (ev) {
+    if (sending) { ev.preventDefault(); return; }
+    attempted = true;
+    var errors = validate();
+    render(errors);
+    if (errors.length) {
+      ev.preventDefault();
+      summary.focus();
+      summary.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      return;
+    }
+    // 送信中の表示（そのまま通常の送信を続ける）
+    sending = true;
+    submit.setAttribute('aria-disabled', 'true');
+    submitLabel.textContent = '送信しています…';
+  });
+
+  // ブラウザの「戻る」でページに戻ったとき、送信中の表示を解除する
+  window.addEventListener('pageshow', function () {
+    sending = false;
+    submit.removeAttribute('aria-disabled');
+    submitLabel.textContent = 'この内容で送信する';
+  });
+
+  syncIgRequired();
+})();
+</script>
+</body>
+</html>
