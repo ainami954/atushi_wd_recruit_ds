@@ -31,6 +31,7 @@
   --text-on-dark-muted: rgba(255,255,255,.78);
   --rule-on-dark: rgba(255,255,255,.85);
   --motif-on-dark: rgba(255,255,255,.08);
+  --motif-on-light: rgba(41,62,83,.08);
 
   --font-display-caps: "Gilda Display", "Noto Serif JP", Georgia, serif;
   --font-serif-display: "Young Serif", "Noto Serif JP", Georgia, serif;
@@ -104,6 +105,12 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
   .btn--outline-light { font-size: 16px; }
 }
 
+/* 背景の線モチーフ（トップページのヒーローと同じ） */
+.motif-hero { position: absolute; inset: 0; pointer-events: none; background:
+    radial-gradient(circle at 108% -8%, transparent 38%, var(--motif-on-light) 38.3%, var(--motif-on-light) 40.5%, transparent 40.8%),
+    radial-gradient(circle at -18% 118%, transparent 46%, var(--motif-on-light) 46.3%, var(--motif-on-light) 48.5%, transparent 48.8%),
+    linear-gradient(90deg, transparent 63%, var(--motif-on-light) 63%, var(--motif-on-light) 63.3%, transparent 63.3%),
+    linear-gradient(0deg, transparent 22%, var(--motif-on-light) 22%, var(--motif-on-light) 22.4%, transparent 22.4%); }
 /* 背景の線モチーフ（装飾） */
 .motif { position: absolute; pointer-events: none; fill: none; stroke: var(--motif-on-dark); stroke-width: 1.5; }
 
@@ -126,15 +133,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
 }
 
 /* ===== Hero ===== */
-.hero { position: relative; overflow: hidden; background: var(--navy-800); color: var(--white); padding: 48px var(--gutter) 52px; }
-.hero .motif { width: 420px; height: 420px; right: -180px; top: -120px; }
+.hero { position: relative; overflow: hidden; background: var(--white); color: var(--ink); border-bottom: 1px solid var(--mist); padding: 48px var(--gutter) 52px; }
 .hero__inner { position: relative; display: flex; flex-direction: column; gap: 14px; }
-.hero .eyebrow { color: var(--text-on-dark-muted); }
-.hero h1 { font-family: var(--font-serif-display); font-weight: 500; font-size: 32px; line-height: 1.3; letter-spacing: -.01em; }
-.hero p { font-size: 15px; line-height: 1.9; color: var(--text-on-dark-muted); }
+.hero .eyebrow { color: var(--navy-800); }
+.hero h1 { color: var(--navy-800); font-family: var(--font-serif-display); font-weight: 500; font-size: 32px; line-height: 1.3; letter-spacing: -.01em; }
+.hero p { font-size: 15px; line-height: 1.9; color: var(--ink-2); }
 @media (min-width: 768px) {
   .hero { padding: 88px var(--gutter) 96px; }
-  .hero .motif { width: 760px; height: 760px; right: -160px; top: -240px; }
   .hero__inner { gap: 20px; }
   .hero h1 { font-size: 56px; }
   .hero p { font-size: 18px; }
@@ -361,8 +366,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
 <main>
 
   <!-- 3-2. 導入 -->
-  <section class="hero on-dark">
-    <svg class="motif" viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="200"/><circle cx="210" cy="210" r="140"/><circle cx="210" cy="210" r="80"/><line x1="0" y1="210" x2="420" y2="210"/><line x1="210" y1="0" x2="210" y2="420"/></svg>
+  <section class="hero">
+    <div class="motif motif-hero" aria-hidden="true"></div>
     <div class="hero__inner container">
       <p class="eyebrow">Price &amp; Flow</p>
       <h1>料金・ご相談の流れ</h1>
