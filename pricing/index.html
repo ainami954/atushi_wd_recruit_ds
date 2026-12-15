@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>料金・ご相談の流れ｜Akira Inami Web Design</title>
+<meta name="description" content="新潟市江南区で個人店・小さなお店のホームページとLPを作っています。料金の目安と、ご相談から公開までの流れをご案内します。">
+<!--
+  料金・ご相談の流れページ（Akira Inami Design System準拠）
+  - 【 】で囲まれた .ph の部分は仮の文字。本人が内容を決めたら差し替え、.ph の span を外す。
+    決まらなかった項目は、その行（または要素）ごと削除してよい。
+  - フォント：Lexend / Young Serif / Gilda Display（デザインシステムの書体）＋日本語用に Noto Sans JP / Noto Serif JP。
+  - アイコン：Lucide（ファイル下部の <svg> スプライトにインラインで収録）。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Lexend:wght@400;500;700&family=Young+Serif&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500&display=swap">
+<style>
+/* ===== Design tokens（Akira Inami Design System） ===== */
+:root {
+  --navy-900: #1f3044;
+  --navy-800: #293e53;
+  --navy-600: #3d4f62;
+  --navy-300: #7d8796;
+  --slate-200: #d3d7dd;
+  --white: #ffffff;
+  --paper: #f6f7f9;
+  --mist: #e8ebef;
+  --ink: #1d2430;
+  --ink-2: #3b4250;
+  --text-on-dark-muted: rgba(255,255,255,.78);
+  --rule-on-dark: rgba(255,255,255,.85);
+  --motif-on-dark: rgba(255,255,255,.08);
+
+  --font-display-caps: "Gilda Display", "Noto Serif JP", Georgia, serif;
+  --font-serif-display: "Young Serif", "Noto Serif JP", Georgia, serif;
+  --font-sans: "Lexend", "Noto Sans JP", system-ui, sans-serif;
+
+  --ls-eyebrow: .22em;
+  --ls-banner: .04em;
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --dur-med: 260ms;
+
+  --gutter: 20px;
+  --section-y: 48px;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 40px; --section-y: 96px; }
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+@media (min-width: 768px) { body { font-size: 16px; line-height: 1.85; } }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+a { color: var(--navy-800); }
+a:hover { color: var(--navy-600); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); outline-offset: 2px; }
+.on-dark a:focus-visible { outline-color: var(--white); }
+.icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 仮の文字（【 】）。差し替えたら span ごと外す */
+.ph { background: var(--mist); color: var(--ink); outline: 1px dashed var(--navy-300); outline-offset: -1px; padding: 0 4px; }
+
+.container { max-width: 1120px; margin: 0 auto; }
+.section { padding: var(--section-y) var(--gutter); }
+.section--paper { background: var(--paper); }
+.section--rule { border-top: 1px solid var(--mist); }
+
+/* 見出しまわり */
+.eyebrow { font-size: 15px; font-weight: 500; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; line-height: 1.3; color: var(--navy-800); }
+.section-head { display: flex; flex-direction: column; gap: 8px; }
+.section-title { font-family: var(--font-serif-display); font-weight: 500; font-size: 26px; line-height: 1.4; color: var(--navy-800); }
+.section-lead { font-size: 14px; color: var(--ink-2); }
+@media (min-width: 768px) {
+  .eyebrow { font-size: 18px; }
+  .section-title { font-size: 40px; line-height: 1.35; }
+  .section-lead { font-size: 15px; }
+}
+.label { font-size: 12px; font-weight: 700; color: var(--ink-2); line-height: 1.6; }
+
+/* ボタン（高さ44px以上） */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 0 28px; font-size: 16px; font-weight: 700; letter-spacing: .04em; text-decoration: none; }
+.btn .icon { font-size: 20px; }
+.btn--primary { background: var(--navy-800); color: var(--white); }
+.btn--primary:hover { background: var(--navy-600); color: var(--white); }
+.btn--light { background: var(--white); color: var(--navy-800); }
+.btn--light:hover { background: var(--mist); color: var(--navy-800); }
+.btn--outline-light { border: 2px solid var(--rule-on-dark); color: var(--white); font-size: 15px; font-weight: 500; letter-spacing: 0; min-height: 56px; }
+.btn--outline-light:hover { background: rgba(255,255,255,.08); color: var(--white); }
+@media (min-width: 768px) {
+  .btn { min-height: 64px; min-width: 300px; font-size: 18px; padding: 0 36px; }
+  .btn .icon { font-size: 22px; }
+  .btn--outline-light { font-size: 16px; }
+}
+
+/* 背景の線モチーフ（装飾） */
+.motif { position: absolute; pointer-events: none; fill: none; stroke: var(--motif-on-dark); stroke-width: 1.5; }
+
+/* ===== Header ===== */
+.site-header { border-bottom: 1px solid var(--mist); padding: 12px var(--gutter) 4px; }
+.site-header__inner { display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; min-height: 44px; font-family: var(--font-display-caps); font-size: 19px; letter-spacing: var(--ls-banner); text-transform: uppercase; line-height: 1.3; color: var(--navy-800); text-decoration: none; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 2px; margin-left: -10px; }
+.nav a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 14px; color: var(--ink-2); text-decoration: none; }
+.nav a[aria-current="page"] { color: var(--navy-800); font-weight: 500; box-shadow: inset 0 -3px 0 var(--navy-800); }
+@media (min-width: 768px) {
+  .site-header { padding: 0 var(--gutter); }
+  .site-header__inner { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 80px; }
+  .brand { font-size: 22px; }
+  .nav ul { gap: 8px; margin-left: 0; }
+  .nav a { min-height: 48px; padding: 0 14px; font-size: 15px; }
+  .nav .nav__cta { background: var(--navy-800); color: var(--white); font-weight: 500; padding: 0 20px; }
+  .nav .nav__cta:hover { background: var(--navy-600); color: var(--white); }
+}
+
+/* ===== Hero ===== */
+.hero { position: relative; overflow: hidden; background: var(--navy-800); color: var(--white); padding: 48px var(--gutter) 52px; }
+.hero .motif { width: 420px; height: 420px; right: -180px; top: -120px; }
+.hero__inner { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.hero .eyebrow { color: var(--text-on-dark-muted); }
+.hero h1 { font-family: var(--font-serif-display); font-weight: 500; font-size: 32px; line-height: 1.3; letter-spacing: -.01em; }
+.hero p { font-size: 15px; line-height: 1.9; color: var(--text-on-dark-muted); }
+@media (min-width: 768px) {
+  .hero { padding: 88px var(--gutter) 96px; }
+  .hero .motif { width: 760px; height: 760px; right: -160px; top: -240px; }
+  .hero__inner { gap: 20px; }
+  .hero h1 { font-size: 56px; }
+  .hero p { font-size: 18px; }
+}
+
+/* ===== モニター価格について ===== */
+.monitor { padding: 40px var(--gutter); }
+.monitor__box { border: 2px solid var(--navy-800); padding: 28px 20px 24px; display: grid; gap: 16px; }
+.monitor__text { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.badge { display: inline-flex; align-items: center; padding: 10px 18px; background: var(--navy-800); color: var(--white); font-size: 14px; font-weight: 500; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; line-height: 1; }
+.monitor h2 { font-family: var(--font-serif-display); font-weight: 500; font-size: 22px; line-height: 1.5; color: var(--navy-800); }
+.monitor__limit { font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+.conditions { background: var(--paper); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.conditions__title { font-size: 13px; font-weight: 700; color: var(--navy-800); line-height: 1.5; }
+/* スマホでは条件リストを本文の途中に置く */
+.monitor__text--after { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+@media (min-width: 768px) {
+  .monitor { padding: 48px var(--gutter); }
+  .monitor__box { padding: 48px; grid-template-columns: 1fr 1fr; grid-template-areas: "a c" "b c"; gap: 20px 48px; align-items: center; }
+  .monitor__text { grid-area: a; gap: 20px; }
+  .monitor__text--after { grid-area: b; align-self: start; }
+  .conditions { grid-area: c; padding: 32px; gap: 16px; }
+  .badge { font-size: 16px; padding: 10px 22px; }
+  .monitor h2 { font-size: 30px; }
+  .monitor__limit { font-size: 14px; }
+  .conditions__title { font-size: 14px; }
+}
+
+/* チェックリスト */
+.checklist { display: flex; flex-direction: column; gap: 10px; }
+.checklist li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.6; }
+.checklist .icon { font-size: 22px; color: var(--navy-800); margin-top: 0; }
+@media (min-width: 768px) {
+  .checklist { gap: 12px; }
+  .checklist li { font-size: 16px; gap: 14px; }
+  .checklist .icon { font-size: 24px; }
+}
+
+/* ===== 料金プラン ===== */
+.plans__inner { display: flex; flex-direction: column; gap: 24px; }
+.plan-grid { display: grid; gap: 16px; }
+.plan { background: var(--white); border: 1px solid var(--slate-200); border-top: 4px solid var(--navy-800); padding: 24px 20px; display: flex; flex-direction: column; gap: 12px; }
+.plan h3 { font-family: var(--font-serif-display); font-weight: 500; font-size: 21px; line-height: 1.4; color: var(--navy-800); }
+.plan__row { display: flex; flex-direction: column; gap: 2px; }
+.plan__row p:last-child { font-size: 14px; line-height: 1.75; }
+.plan__row--grow { flex-grow: 1; }
+.plan__price { border-top: 1px solid var(--mist); padding-top: 14px; display: flex; flex-direction: column; gap: 2px; }
+.plan__amount { font-family: var(--font-serif-display); font-weight: 500; font-size: 30px; line-height: 1.35; color: var(--navy-800); }
+.plan__tax, .plan__note { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+.extras { display: grid; gap: 16px; align-items: start; }
+.box { background: var(--white); border: 1px solid var(--slate-200); padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; }
+.box--strong { border: 2px solid var(--navy-800); gap: 14px; }
+.box h3 { font-family: var(--font-serif-display); font-weight: 500; font-size: 19px; line-height: 1.5; color: var(--navy-800); }
+.box__head { display: flex; align-items: center; gap: 10px; color: var(--navy-800); }
+.box__head .icon { font-size: 24px; }
+.box__intro { font-size: 14px; line-height: 1.75; color: var(--ink-2); }
+.excluded > div { border-top: 1px solid var(--mist); padding: 12px 0; display: flex; flex-direction: column; gap: 4px; }
+.excluded > div:last-child { padding-bottom: 0; }
+.excluded dt { font-weight: 700; font-size: 15px; line-height: 1.6; }
+.excluded dd { font-size: 14px; line-height: 1.75; }
+@media (min-width: 768px) {
+  .plans__inner { gap: 40px; }
+  .plan-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .plan { padding: 32px 28px; gap: 16px; }
+  .plan h3 { font-size: 22px; }
+  .plan__row p:last-child { font-size: 15px; }
+  .plan__amount { font-size: 34px; }
+  .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .box { padding: 40px; gap: 20px; }
+  .box h3 { font-size: 22px; }
+  .box__head .icon { font-size: 26px; }
+  .box__intro { font-size: 15px; }
+  .excluded > div { padding: 14px 0; }
+  .excluded dt { font-size: 16px; }
+  .excluded dd { font-size: 15px; }
+}
+@media (min-width: 768px) and (max-width: 959px) {
+  .plan-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== 問い合わせボタン（1つ目） ===== */
+.cta-inline { padding: 40px var(--gutter); display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.cta-inline p { text-align: center; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+@media (min-width: 768px) {
+  .cta-inline { padding: 64px var(--gutter); align-items: center; gap: 14px; }
+  .cta-inline .btn { min-width: 360px; }
+  .cta-inline p { font-size: 14px; }
+}
+
+/* ===== ご相談から公開までの流れ ===== */
+.flow__inner { display: flex; flex-direction: column; gap: 24px; }
+.steps { display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; }
+.step__rail { grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; width: 40px; }
+.step__num { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--navy-800); color: var(--white); font-family: var(--font-serif-display); font-size: 18px; }
+.step__line { flex-grow: 1; width: 2px; background: var(--slate-200); }
+.step:last-child .step__line { display: none; }
+.step__body { grid-column: 2; min-width: 0; padding: 4px 0 8px; display: flex; flex-direction: column; gap: 8px; }
+.step:last-child .step__body { padding-bottom: 0; }
+.step h3 { font-family: var(--font-serif-display); font-weight: 500; font-size: 19px; line-height: 1.5; color: var(--navy-800); }
+.step__desc { font-size: 14px; line-height: 1.75; }
+.step__stop { border: 2px solid var(--navy-800); padding: 10px 14px; font-size: 14px; font-weight: 700; line-height: 1.7; color: var(--navy-800); }
+.step__info { grid-column: 2; margin-bottom: 28px; background: var(--paper); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.step__info dd { font-size: 14px; line-height: 1.7; }
+.flow__total { background: var(--navy-800); color: var(--white); padding: 18px 20px; font-size: 15px; line-height: 1.8; }
+@media (min-width: 768px) {
+  .flow__inner { gap: 40px; }
+  .steps { border-top: 2px solid var(--navy-800); }
+  .step { display: flex; flex-wrap: wrap; gap: 16px 32px; padding: 28px 0; border-bottom: 1px solid var(--slate-200); align-items: flex-start; }
+  .step__rail { width: 48px; }
+  .step__num { width: 48px; height: 48px; font-size: 22px; }
+  .step__line { display: none; }
+  .step__body, .step:last-child .step__body { flex: 999 1 360px; padding: 0; gap: 6px; }
+  .step h3 { font-size: 22px; line-height: 1.45; }
+  .step__desc { font-size: 15px; }
+  .step__stop { align-self: flex-start; padding: 8px 14px; font-size: 15px; }
+  /* PCでは「期間の目安」「お願いすること」を横に並べる */
+  .step__info { display: contents; }
+  .step__info > div { display: flex; flex-direction: column; gap: 2px; }
+  .step__info > .step__period { flex: 1 1 160px; }
+  .step__info > .step__ask { flex: 1 1 240px; }
+  .step__info dd { font-size: 15px; line-height: 1.75; }
+  .flow__total { padding: 22px 32px; font-size: 17px; }
+  .flow__total br { display: none; }
+}
+
+/* ===== お支払い・FAQ（PCは見出しを左に） ===== */
+.split { display: flex; flex-direction: column; gap: 20px; }
+.split__head { display: flex; flex-direction: column; gap: 8px; }
+@media (min-width: 768px) {
+  .split { flex-direction: row; flex-wrap: wrap; gap: 32px 64px; }
+  .split__head { flex: 0 1 280px; }
+  .split__body { flex: 999 1 480px; min-width: 0; }
+  .split .section-title { font-size: 32px; line-height: 1.4; }
+  .section--payment { padding-top: 80px; padding-bottom: 80px; }
+}
+.payment { background: var(--white); border: 1px solid var(--slate-200); }
+.payment > div { padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; }
+.payment > div + div { border-top: 1px solid var(--mist); }
+.payment dt { font-size: 13px; font-weight: 700; color: var(--ink-2); line-height: 1.6; }
+.payment dd { font-size: 15px; line-height: 1.8; }
+@media (min-width: 768px) {
+  .payment > div { padding: 20px 32px; }
+  .payment dd { font-size: 16px; }
+}
+
+.faq { border-top: 2px solid var(--navy-800); }
+.faq details { border-bottom: 1px solid var(--slate-200); }
+.faq summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 14px 0; list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq__q { flex: none; font-family: var(--font-serif-display); font-size: 18px; color: var(--navy-800); }
+.faq__question { flex: 1 1 0; min-width: 0; font-size: 15px; font-weight: 700; line-height: 1.6; }
+.faq__mark { flex: none; font-size: 20px; color: var(--navy-800); transition: transform var(--dur-med) var(--ease-out); }
+.faq details[open] .faq__mark { transform: rotate(45deg); }
+.faq__answer { padding: 0 0 18px 30px; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+@media (min-width: 768px) {
+  .faq summary { gap: 16px; min-height: 64px; padding: 16px 0; }
+  .faq__q { font-size: 22px; }
+  .faq__question { font-size: 17px; }
+  .faq__mark { font-size: 22px; }
+  .faq__answer { padding: 0 40px 22px 40px; font-size: 16px; line-height: 1.85; }
+}
+@media (prefers-reduced-motion: reduce) { .faq__mark { transition: none; } }
+
+/* ===== 最後の呼びかけ ===== */
+.final { position: relative; overflow: hidden; background: var(--navy-800); color: var(--white); padding: 56px var(--gutter); }
+.final .motif { width: 360px; height: 360px; left: -200px; bottom: -200px; }
+.final__inner { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.final h2 { font-family: var(--font-serif-display); font-weight: 500; font-size: 26px; line-height: 1.45; }
+.final p { font-size: 15px; line-height: 1.8; color: var(--text-on-dark-muted); }
+.final__actions { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; }
+@media (min-width: 768px) {
+  .final { padding: 96px var(--gutter); }
+  .final .motif { width: 640px; height: 640px; left: -240px; bottom: -320px; }
+  .final__inner { align-items: center; text-align: center; gap: 16px; }
+  .final h2 { font-size: 40px; line-height: 1.4; }
+  .final h2 br { display: none; }
+  .final p { font-size: 18px; }
+  .final__actions { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 16px; padding-top: 16px; }
+}
+
+/* ===== Footer ===== */
+.site-footer { background: var(--navy-900); color: var(--white); padding: 32px var(--gutter) 28px; }
+.site-footer__inner { display: flex; flex-direction: column; gap: 12px; }
+.site-footer__brand { font-family: var(--font-display-caps); font-size: 18px; letter-spacing: var(--ls-banner); text-transform: uppercase; line-height: 1.4; }
+.site-footer__place { font-size: 13px; line-height: 1.6; color: var(--text-on-dark-muted); }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 2px; margin-left: -10px; }
+.site-footer a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 14px; color: var(--white); }
+@media (min-width: 768px) {
+  .site-footer { padding: 40px var(--gutter); }
+  .site-footer__inner { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+  .site-footer__brand { font-size: 20px; }
+  .site-footer__place { font-size: 14px; }
+  .site-footer ul { gap: 8px; margin-left: 0; }
+  .site-footer a { padding: 0 14px; font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Lucide icons (ISC License) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a class="brand" href="https://portfolio-atushi-wd.netlify.app/">Akira Inami Web Design</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="https://portfolio-atushi-wd.netlify.app/">制作例</a></li>
+        <li><a href="./" aria-current="page">料金・流れ</a></li>
+        <li><a class="nav__cta" href="../contact/">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 3-2. 導入 -->
+  <section class="hero on-dark">
+    <svg class="motif" viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="200"/><circle cx="210" cy="210" r="140"/><circle cx="210" cy="210" r="80"/><line x1="0" y1="210" x2="420" y2="210"/><line x1="210" y1="0" x2="210" y2="420"/></svg>
+    <div class="hero__inner container">
+      <p class="eyebrow">Price &amp; Flow</p>
+      <h1>料金・ご相談の流れ</h1>
+      <p>「いくらかかるの？」「何を用意すればいいの？」<br>ホームページを作る前の、そんな疑問にお答えします。</p>
+    </div>
+  </section>
+
+  <!-- 3-3. モニター価格について -->
+  <section class="monitor" aria-labelledby="monitor-h">
+    <div class="monitor__box container">
+      <div class="monitor__text">
+        <span class="badge">Monitor price</span>
+        <h2 id="monitor-h">今は「モニター価格」で<br>お受けしています</h2>
+        <p>Web制作の仕事は、まだ駆け出しです。実績づくりの期間として、次の条件をお願いできる方に限り、通常より抑えた価格で制作しています。</p>
+      </div>
+      <div class="conditions">
+        <p class="conditions__title">モニターの条件</p>
+        <ul class="checklist">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>完成したサイトを、制作例として紹介させていただける</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg><span>完成後に、ひとことご感想をいただける</span></li>
+        </ul>
+      </div>
+      <div class="monitor__text--after">
+        <p>価格は抑えていますが、ヒアリングからデザイン、公開まで、一軒一軒に時間をかけて丁寧に作ります。</p>
+        <!-- 受付の上限を決めていなければ、この行ごと削除 -->
+        <p class="monitor__limit">モニター価格の受付は10件まで／2027年12月31日まで</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-4. 料金プラン -->
+  <section class="section section--paper" aria-labelledby="plan-h">
+    <div class="plans__inner container">
+      <div class="section-head">
+        <p class="eyebrow">Plan</p>
+        <h2 class="section-title" id="plan-h">料金プラン</h2>
+        <p class="section-lead">金額はすべてモニター価格の目安です。</p>
+      </div>
+
+      <div class="plan-grid">
+        <article class="plan">
+          <h3>求人ページ</h3>
+          <div class="plan__row"><p class="label">こんな方に</p><p>スタッフを募集しているお店</p></div>
+          <div class="plan__row plan__row--grow"><p class="label">内容</p><p>1ページ／仕事内容・1日の流れ・待遇・応募方法など</p></div>
+          <div class="plan__price">
+            <p class="label">モニター価格</p>
+            <p class="plan__amount">20,000円〜</p>
+            <p class="plan__tax">税込</p>
+          </div>
+          <p class="plan__note">くわしくはご相談ください</p>
+        </article>
+
+        <article class="plan">
+          <h3>ホームページ（1ページ）</h3>
+          <div class="plan__row"><p class="label">こんな方に</p><p>これから開業するお店、まずは小さく始めたい方</p></div>
+          <div class="plan__row plan__row--grow"><p class="label">内容</p><p>1ページ構成／お店の紹介・メニュー・アクセス・営業時間・Instagramへの導線</p></div>
+          <div class="plan__price">
+            <p class="label">モニター価格</p>
+            <p class="plan__amount">30,000円〜</p>
+            <p class="plan__tax">税込</p>
+          </div>
+          <p class="plan__note">くわしくはご相談ください</p>
+        </article>
+
+        <article class="plan">
+          <h3>ホームページ（複数ページ）</h3>
+          <div class="plan__row"><p class="label">こんな方に</p><p>伝えたいことが多いお店</p></div>
+          <div class="plan__row plan__row--grow"><p class="label">内容</p><p>2ページ以上／30,000円に、2ページ目から1ページごとに10,000円を加えた金額。内容はご相談のうえ決定</p></div>
+          <div class="plan__price">
+            <p class="label">モニター価格</p>
+            <p class="plan__amount">30,000円〜</p>
+            <p class="plan__tax">税込</p>
+          </div>
+          <p class="plan__note">くわしくはご相談ください</p>
+        </article>
+      </div>
+
+      <div class="extras">
+        <div class="box">
+          <h3>すべてのプランに含まれるもの</h3>
+          <ul class="checklist">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>ヒアリング（DM・メール・対面から選べる）</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>デザイン案の作成</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>修正2回まで</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>スマホ・パソコンの両方に対応</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Googleマップ・Instagramとの連携</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>公開作業</span></li>
+          </ul>
+        </div>
+
+        <div class="box box--strong">
+          <div class="box__head">
+            <svg class="icon" aria-hidden="true"><use href="#i-circle-alert"/></svg>
+            <h3>料金に含まれないもの</h3>
+          </div>
+          <p class="box__intro">あとから「聞いていない」とならないよう、別にかかる費用を先にお知らせします。</p>
+          <dl class="excluded">
+            <div><dt>ドメイン代</dt><dd>○○.com などのアドレスの費用です。例：XServerドメインをはじめて使う場合、「.com」は初年度0円、2年目以降は年1,750円です。他のサービスで取得すると割高になることがあります。<br>※実費・お客様名義での取得をおすすめします</dd></div>
+            <div><dt>サーバー代</dt><dd>無料で使えるサービスを使う場合は不要です。有料の場合は月額1,000円前後です。</dd></div>
+            <div><dt>写真撮影・文章の作成代行</dt><dd>対応していません。いただいた文章を、読みやすく整えます。</dd></div>
+            <div><dt>公開後の更新作業</dt><dd>小さな修正（文字や写真の差し替え、営業時間の変更など）は、公開後3ヶ月間は無料です。4か月目以降は1回につき3,000円です。<br>ページの追加やデザインの変更などは、料金表どおり1ページ10,000円です。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-5. 問い合わせボタン（1つ目） -->
+  <section class="cta-inline" aria-label="無料相談のご案内">
+    <a class="btn btn--primary" href="../contact/">まずは無料で相談する<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    <p>頼むかまだ決めていなくても大丈夫です</p>
+  </section>
+
+  <!-- 3-6. ご相談から公開までの流れ -->
+  <section class="section section--rule" aria-labelledby="flow-h">
+    <div class="flow__inner container">
+      <div class="section-head">
+        <p class="eyebrow">Flow</p>
+        <h2 class="section-title" id="flow-h">ご相談から公開までの流れ</h2>
+        <p class="section-lead">各ステップで、お客様にお願いすることもまとめました。</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step__rail" aria-hidden="true"><div class="step__num">1</div><div class="step__line"></div></div>
+          <div class="step__body">
+            <h3>ご相談</h3>
+            <p class="step__desc">問い合わせフォームかInstagramのDMからご連絡ください。3営業日以内にお返事します。</p>
+          </div>
+          <dl class="step__info">
+            <div class="step__period"><dt class="label">期間の目安</dt><dd>—</dd></div>
+            <div class="step__ask"><dt class="label">お客様にお願いすること</dt><dd>簡単なご相談内容</dd></div>
+          </dl>
+        </li>
+        <li class="step">
+          <div class="step__rail" aria-hidden="true"><div class="step__num">2</div><div class="step__line"></div></div>
+          <div class="step__body">
+            <h3>ヒアリング</h3>
+            <p class="step__desc">お店のこと、伝えたいこと、お客様の層などをお聞きします（DM・メール・対面から選べます）。</p>
+          </div>
+          <dl class="step__info">
+            <div class="step__period"><dt class="label">期間の目安</dt><dd>1日</dd></div>
+            <div class="step__ask"><dt class="label">お客様にお願いすること</dt><dd>お店のこだわりや、今困っていること</dd></div>
+          </dl>
+        </li>
+        <li class="step">
+          <div class="step__rail" aria-hidden="true"><div class="step__num">3</div><div class="step__line"></div></div>
+          <div class="step__body">
+            <h3>お見積もり</h3>
+            <p class="step__desc">内容と金額をお伝えします。</p>
+            <p class="step__stop">お見積もりまでは無料です。ここで止めてもかまいません。</p>
+          </div>
+          <dl class="step__info">
+            <div class="step__period"><dt class="label">期間の目安</dt><dd>2日</dd></div>
+            <div class="step__ask"><dt class="label">お客様にお願いすること</dt><dd>内容の確認</dd></div>
+          </dl>
+        </li>
+        <li class="step">
+          <div class="step__rail" aria-hidden="true"><div class="step__num">4</div><div class="step__line"></div></div>
+          <div class="step__body">
+            <h3>素材のご用意</h3>
+            <p class="step__desc">文章や写真をいただきます。</p>
+          </div>
+          <dl class="step__info">
+            <div class="step__period"><dt class="label">期間の目安</dt><dd>3〜4日</dd></div>
+            <div class="step__ask"><dt class="label">お客様にお願いすること</dt><dd>写真・メニュー・営業時間などの情報</dd></div>
+          </dl>
+        </li>
+        <li class="step">
+          <div class="step__rail" aria-hidden="true"><div class="step__num">5</div><div class="step__line"></div></div>
+          <div class="step__body">
+            <h3>デザイン案</h3>
+            <p class="step__desc">ページのデザインをお見せします。</p>
+          </div>
+          <dl class="step__info">
+            <div class="step__period"><dt class="label">期間の目安</dt><dd>6〜7日</dd></div>
+            <div class="step__ask"><dt class="label">お客様にお願いすること</dt><dd>確認と感想</dd></div>
+          </dl>
+        </li>
+        <li class="step">
+          <div class="step__rail" aria-hidden="true"><div class="step__num">6</div><div class="step__line"></div></div>
+          <div class="step__body">
+            <h3>修正</h3>
+            <p class="step__desc">ご意見をもとに直します（2回まで）。</p>
+          </div>
+          <dl class="step__info">
+            <div class="step__period"><dt class="label">期間の目安</dt><dd>2〜3日</dd></div>
+            <div class="step__ask"><dt class="label">お客様にお願いすること</dt><dd>直してほしい点をお伝えください</dd></div>
+          </dl>
+        </li>
+        <li class="step">
+          <div class="step__rail" aria-hidden="true"><div class="step__num">7</div><div class="step__line"></div></div>
+          <div class="step__body">
+            <h3>公開</h3>
+            <p class="step__desc">インターネットに公開します。</p>
+          </div>
+          <dl class="step__info">
+            <div class="step__period"><dt class="label">期間の目安</dt><dd>—</dd></div>
+            <div class="step__ask"><dt class="label">お客様にお願いすること</dt><dd>最終の確認</dd></div>
+          </dl>
+        </li>
+        <li class="step">
+          <div class="step__rail" aria-hidden="true"><div class="step__num">8</div><div class="step__line"></div></div>
+          <div class="step__body">
+            <h3>公開後</h3>
+            <p class="step__desc">小さな修正に限り、公開後3ヶ月間は無料で対応します。その後はご相談のうえ有料となります。</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="flow__total">全体の期間の目安：<br>ご相談から公開まで、およそ2〜3週間</p>
+    </div>
+  </section>
+
+  <!-- 3-7. お支払いについて -->
+  <section class="section section--paper section--payment" aria-labelledby="pay-h">
+    <div class="split container">
+      <div class="split__head">
+        <p class="eyebrow">Payment</p>
+        <h2 class="section-title" id="pay-h">お支払いについて</h2>
+      </div>
+      <dl class="payment split__body">
+        <div><dt>お支払いのタイミング</dt><dd>着手時に半額、公開後に残りをお支払いいただきます。</dd></div>
+        <div><dt>お支払い方法</dt><dd>銀行振込（ゆうちょ銀行の手数料は、料金から差し引きます）</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3-8. よくある質問 -->
+  <section class="section" aria-labelledby="faq-h">
+    <div class="split container">
+      <div class="split__head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title" id="faq-h">よくある質問</h2>
+      </div>
+      <div class="faq split__body">
+        <details open>
+          <summary><span class="faq__q" aria-hidden="true">Q.</span><span class="faq__question">相談したら、必ず頼まないといけませんか？</span><svg class="icon faq__mark" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p class="faq__answer">いいえ。お見積もりまでは無料で、そこでやめていただいても大丈夫です。</p>
+        </details>
+        <details>
+          <summary><span class="faq__q" aria-hidden="true">Q.</span><span class="faq__question">パソコンが苦手でも大丈夫ですか？</span><svg class="icon faq__mark" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p class="faq__answer">大丈夫です。文章や写真をいただければ、こちらで形にします。やりとりはInstagramのDMでもできます。</p>
+        </details>
+        <details>
+          <summary><span class="faq__q" aria-hidden="true">Q.</span><span class="faq__question">なぜこの価格なのですか？</span><svg class="icon faq__mark" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p class="faq__answer">Web制作の仕事を始めたばかりで、実績づくりの期間だからです。その代わりに、制作例としての紹介とご感想をお願いしています。</p>
+        </details>
+        <details>
+          <summary><span class="faq__q" aria-hidden="true">Q.</span><span class="faq__question">公開したあと、内容を変えたくなったら？</span><svg class="icon faq__mark" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p class="faq__answer">小さな修正（文字や写真の差し替え、営業時間の変更など）は、公開後3ヶ月間は無料です。4か月目以降は1回につき3,000円です。ページの追加やデザインの変更は、1ページ10,000円です。</p>
+        </details>
+        <details>
+          <summary><span class="faq__q" aria-hidden="true">Q.</span><span class="faq__question">Instagramだけではダメですか？</span><svg class="icon faq__mark" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p class="faq__answer">お店によっては、Instagramだけで十分なこともあります。必要かどうかのご相談からでも大丈夫です。</p>
+        </details>
+        <details>
+          <summary><span class="faq__q" aria-hidden="true">Q.</span><span class="faq__question">新潟市江南区以外でも頼めますか？</span><svg class="icon faq__mark" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p class="faq__answer">はい。オンラインのやりとりで対応できます。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-9. 最後の呼びかけ -->
+  <section class="final on-dark" aria-labelledby="cta-h">
+    <svg class="motif" viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="170"/><circle cx="180" cy="180" r="110"/><circle cx="180" cy="180" r="50"/></svg>
+    <div class="final__inner container">
+      <h2 id="cta-h">まずは、お気軽に<br>ご相談ください</h2>
+      <p>3営業日以内に、井波本人がお返事します。</p>
+      <div class="final__actions">
+        <a class="btn btn--light" href="../contact/">問い合わせフォームへ<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn btn--outline-light" href="https://www.instagram.com/inami_web_niigata/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>InstagramのDMで相談する</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="site-footer__inner container">
+    <div>
+      <p class="site-footer__brand">Akira Inami Web Design</p>
+      <p class="site-footer__place">新潟市江南区</p>
+    </div>
+    <ul>
+      <li><a href="https://portfolio-atushi-wd.netlify.app/">制作例</a></li>
+      <li><a href="../contact/">お問い合わせ</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
