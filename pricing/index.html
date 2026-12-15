@@ -172,6 +172,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
 .checklist { display: flex; flex-direction: column; gap: 10px; }
 .checklist li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.6; }
 .checklist .icon { font-size: 22px; color: var(--navy-800); margin-top: 0; }
+.checklist .icon.icon--check { stroke-width: 3; }
 @media (min-width: 768px) {
   .checklist { gap: 12px; }
   .checklist li { font-size: 16px; gap: 14px; }
@@ -343,6 +344,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
 <!-- Lucide icons (ISC License) -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
   <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
@@ -449,12 +451,12 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
         <div class="box">
           <h3>すべてのプランに含まれるもの</h3>
           <ul class="checklist">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>ヒアリング（DM・メール・対面から選べる）</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>デザイン案の作成</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>修正2回まで</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>スマホ・パソコンの両方に対応</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Googleマップ・Instagramとの連携</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>公開作業</span></li>
+            <li><svg class="icon icon--check" aria-hidden="true"><use href="#i-check"/></svg><span>ヒアリング（DM・メール・対面から選べる）</span></li>
+            <li><svg class="icon icon--check" aria-hidden="true"><use href="#i-check"/></svg><span>デザイン案の作成</span></li>
+            <li><svg class="icon icon--check" aria-hidden="true"><use href="#i-check"/></svg><span>修正2回まで</span></li>
+            <li><svg class="icon icon--check" aria-hidden="true"><use href="#i-check"/></svg><span>スマホ・パソコンの両方に対応</span></li>
+            <li><svg class="icon icon--check" aria-hidden="true"><use href="#i-check"/></svg><span>Googleマップ・Instagramとの連携</span></li>
+            <li><svg class="icon icon--check" aria-hidden="true"><use href="#i-check"/></svg><span>公開作業</span></li>
           </ul>
         </div>
 
