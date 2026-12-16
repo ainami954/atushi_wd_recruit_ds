@@ -111,8 +111,9 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
     radial-gradient(circle at -18% 118%, transparent 46%, var(--motif-on-light) 46.3%, var(--motif-on-light) 48.5%, transparent 48.8%),
     linear-gradient(90deg, transparent 63%, var(--motif-on-light) 63%, var(--motif-on-light) 63.3%, transparent 63.3%),
     linear-gradient(0deg, transparent 22%, var(--motif-on-light) 22%, var(--motif-on-light) 22.4%, transparent 22.4%); }
-/* 背景の線モチーフ（装飾） */
-.motif { position: absolute; pointer-events: none; fill: none; stroke: var(--motif-on-dark); stroke-width: 1.5; }
+.motif-contact { position: absolute; inset: 0; pointer-events: none; background:
+    radial-gradient(circle at -18% 118%, transparent 46%, var(--motif-on-dark) 46.3%, var(--motif-on-dark) 48.5%, transparent 48.8%),
+    linear-gradient(90deg, transparent 63%, var(--motif-on-dark) 63%, var(--motif-on-dark) 63.3%, transparent 63.3%); }
 
 /* ===== Header ===== */
 .site-header { border-bottom: 1px solid var(--mist); padding: 12px var(--gutter) 4px; }
@@ -309,14 +310,12 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
 
 /* ===== 最後の呼びかけ ===== */
 .final { position: relative; overflow: hidden; background: var(--navy-800); color: var(--white); padding: 56px var(--gutter); }
-.final .motif { width: 360px; height: 360px; left: -200px; bottom: -200px; }
 .final__inner { position: relative; display: flex; flex-direction: column; gap: 14px; }
 .final h2 { font-family: var(--font-serif-display); font-weight: 500; font-size: 26px; line-height: 1.45; }
 .final p { font-size: 15px; line-height: 1.8; color: var(--text-on-dark-muted); }
 .final__actions { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; }
 @media (min-width: 768px) {
   .final { padding: 96px var(--gutter); }
-  .final .motif { width: 640px; height: 640px; left: -240px; bottom: -320px; }
   .final__inner { align-items: center; text-align: center; gap: 16px; }
   .final h2 { font-size: 40px; line-height: 1.4; }
   .final h2 br { display: none; }
@@ -638,7 +637,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
 
   <!-- 3-9. 最後の呼びかけ -->
   <section class="final on-dark" aria-labelledby="cta-h">
-    <svg class="motif" viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="170"/><circle cx="180" cy="180" r="110"/><circle cx="180" cy="180" r="50"/></svg>
+    <div class="motif-contact" aria-hidden="true"></div>
     <div class="final__inner container">
       <h2 id="cta-h">まずは、お気軽に<br>ご相談ください</h2>
       <p>3営業日以内に、井波本人がお返事します。</p>
