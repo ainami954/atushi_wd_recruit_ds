@@ -111,18 +111,18 @@ img { max-width: 100%; display: block; }
 }
 .who { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 2px 16px; min-width: 0; white-space: nowrap; }
 .who-roman { overflow: hidden; text-overflow: ellipsis; }
-.btn-outline { flex: none; white-space: nowrap; }
 .who-name { font-family: var(--font-serif); font-size: 20px; font-weight: 600; letter-spacing: .12em; color: var(--navy-800); }
 .who-roman { font-family: var(--font-display-caps); font-size: 15px; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--ink-3); }
-.btn-outline, .header-link {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
-  color: var(--navy-800); font-size: 14px; font-weight: 500; white-space: nowrap; text-decoration: none;
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+.nav ul { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 0 -10px; padding: 0; list-style: none; }
+.nav a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 14px; line-height: 1.8; font-weight: 500; color: var(--navy-800); text-decoration: none; }
+.nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--navy-800); }
+.nav a:hover { background: var(--white); color: var(--navy-800); box-shadow: inset 0 0 0 2px var(--navy-800); }
+.nav a:active { background: var(--navy-800); color: var(--white); }
+.nav a:focus-visible { outline: 2px solid var(--navy-800); outline-offset: 0; }
+@media (min-width: 768px) {
+  .nav ul { gap: 8px; margin-left: 0; }
+  .nav a { min-height: 48px; padding: 0 14px; font-size: 15px; }
 }
-.btn-outline:hover, .header-link:hover { background: var(--white); color: var(--navy-800); box-shadow: inset 0 0 0 2px var(--navy-800); }
-.btn-outline:active, .header-link:active { background: var(--navy-800); color: var(--white); }
-.btn-outline:focus-visible, .header-link:focus-visible { outline: 2px solid var(--navy-800); outline-offset: 0; }
-.header-actions { display: flex; flex: none; align-items: center; gap: 2px; }
 /* ハンバーガーメニュー（767px以下） */
 .nav-toggle { display: none; }
 @media (max-width: 767px) {
@@ -131,9 +131,10 @@ img { max-width: 100%; display: block; }
   .nav-toggle .close, .is-open .nav-toggle .bars { display: none; }
   .is-open .nav-toggle .close { display: inline; }
   .nav-toggle:focus-visible { outline: 2px solid var(--navy-800); outline-offset: 0; }
-  .has-menu .site-header-inner { flex-wrap: wrap; }
-  .has-menu .header-actions { display: none; width: 100%; flex-direction: column; align-items: stretch; }
-  .has-menu.is-open .header-actions { display: flex; }
+  .has-menu .site-header-inner { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .has-menu .nav { display: none; width: 100%; }
+  .has-menu.is-open .nav { display: block; }
+  .has-menu .nav ul { flex-direction: column; margin: 8px 0 0; }
 }
 @media (max-width: 480px) {
   .site-header-inner { gap: 8px; }
@@ -247,9 +248,12 @@ h1 {
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 6h16M4 12h16M4 18h16"/><path class="close" d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
-    <nav class="header-actions" id="site-nav" aria-label="メインメニュー">
-      <a class="header-link" href="pricing/index.html">料金・流れ</a>
-      <a class="btn-outline" href="contact/index.html">お問い合わせ</a>
+    <nav class="nav" id="site-nav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html" aria-current="page">制作例</a></li>
+        <li><a href="pricing/index.html">料金・流れ</a></li>
+        <li><a href="contact/index.html">お問い合わせ</a></li>
+      </ul>
     </nav>
   </div>
 </header>
