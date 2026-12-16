@@ -236,6 +236,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
 .step { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; }
 .step__rail { grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; width: 40px; }
 .step__num { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--navy-800); color: var(--white); font-family: var(--font-serif-display); font-size: 18px; }
+.step__num.step__num--plain { background: none; color: var(--navy-800); font-size: 32px; position: relative; top: -6px; }
 .step__line { flex-grow: 1; width: 2px; background: var(--slate-200); }
 .step:last-child .step__line { display: none; }
 .step__body { grid-column: 2; min-width: 0; padding: 4px 0 8px; display: flex; flex-direction: column; gap: 8px; }
@@ -252,6 +253,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
   .step { display: flex; flex-wrap: wrap; gap: 16px 32px; padding: 28px 0; border-bottom: 1px solid var(--slate-200); align-items: flex-start; }
   .step__rail { width: 48px; }
   .step__num { width: 48px; height: 48px; font-size: 22px; }
+  .step__num.step__num--plain { font-size: 40px; top: -14.5px; }
   .step__line { display: none; }
   .step__body, .step:last-child .step__body { flex: 999 1 360px; padding: 0; gap: 6px; }
   .step h3 { font-size: 22px; line-height: 1.45; }
@@ -494,7 +496,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
 
       <ol class="steps">
         <li class="step">
-          <div class="step__rail" aria-hidden="true"><div class="step__num">1</div><div class="step__line"></div></div>
+          <div class="step__rail" aria-hidden="true"><div class="step__num step__num--plain">1.</div><div class="step__line"></div></div>
           <div class="step__body">
             <h3>ご相談</h3>
             <p class="step__desc">問い合わせフォームかInstagramのDMからご連絡ください。3営業日以内にお返事します。</p>
@@ -505,7 +507,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
           </dl>
         </li>
         <li class="step">
-          <div class="step__rail" aria-hidden="true"><div class="step__num">2</div><div class="step__line"></div></div>
+          <div class="step__rail" aria-hidden="true"><div class="step__num step__num--plain">2.</div><div class="step__line"></div></div>
           <div class="step__body">
             <h3>ヒアリング</h3>
             <p class="step__desc">お店のこと、伝えたいこと、お客様の層などをお聞きします（DM・メール・対面から選べます）。</p>
@@ -516,7 +518,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
           </dl>
         </li>
         <li class="step">
-          <div class="step__rail" aria-hidden="true"><div class="step__num">3</div><div class="step__line"></div></div>
+          <div class="step__rail" aria-hidden="true"><div class="step__num step__num--plain">3.</div><div class="step__line"></div></div>
           <div class="step__body">
             <h3>お見積もり</h3>
             <p class="step__desc">内容と金額をお伝えします。</p>
@@ -528,7 +530,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
           </dl>
         </li>
         <li class="step">
-          <div class="step__rail" aria-hidden="true"><div class="step__num">4</div><div class="step__line"></div></div>
+          <div class="step__rail" aria-hidden="true"><div class="step__num step__num--plain">4.</div><div class="step__line"></div></div>
           <div class="step__body">
             <h3>素材のご用意</h3>
             <p class="step__desc">文章や写真をいただきます。</p>
@@ -539,7 +541,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
           </dl>
         </li>
         <li class="step">
-          <div class="step__rail" aria-hidden="true"><div class="step__num">5</div><div class="step__line"></div></div>
+          <div class="step__rail" aria-hidden="true"><div class="step__num step__num--plain">5.</div><div class="step__line"></div></div>
           <div class="step__body">
             <h3>デザイン案</h3>
             <p class="step__desc">ページのデザインをお見せします。</p>
@@ -550,7 +552,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
           </dl>
         </li>
         <li class="step">
-          <div class="step__rail" aria-hidden="true"><div class="step__num">6</div><div class="step__line"></div></div>
+          <div class="step__rail" aria-hidden="true"><div class="step__num step__num--plain">6.</div><div class="step__line"></div></div>
           <div class="step__body">
             <h3>修正</h3>
             <p class="step__desc">ご意見をもとに直します（2回まで）。</p>
@@ -561,7 +563,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
           </dl>
         </li>
         <li class="step">
-          <div class="step__rail" aria-hidden="true"><div class="step__num">7</div><div class="step__line"></div></div>
+          <div class="step__rail" aria-hidden="true"><div class="step__num step__num--plain">7.</div><div class="step__line"></div></div>
           <div class="step__body">
             <h3>公開</h3>
             <p class="step__desc">インターネットに公開します。</p>
@@ -572,7 +574,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
           </dl>
         </li>
         <li class="step">
-          <div class="step__rail" aria-hidden="true"><div class="step__num">8</div><div class="step__line"></div></div>
+          <div class="step__rail" aria-hidden="true"><div class="step__num step__num--plain">8.</div><div class="step__line"></div></div>
           <div class="step__body">
             <h3>公開後</h3>
             <p class="step__desc">小さな修正に限り、公開後3ヶ月間は無料で対応します。その後はご相談のうえ有料となります。</p>
