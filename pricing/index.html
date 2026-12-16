@@ -133,6 +133,22 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
   .nav a { min-height: 48px; padding: 0 14px; font-size: 15px; }
 }
 
+/* ===== ハンバーガーメニュー（767px以下） ===== */
+.nav-toggle { display: none; }
+@media (max-width: 767px) {
+  .has-menu .nav-toggle { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: auto; padding: 0; border: 0; background: none; color: var(--navy-800); cursor: pointer; }
+  .nav-toggle svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .nav-toggle .close, .is-open .nav-toggle .bars { display: none; }
+  .is-open .nav-toggle .close { display: inline; }
+  .nav-toggle:focus-visible { outline: 2px solid var(--navy-800); outline-offset: 0; }
+  .has-menu { padding-bottom: 12px; }
+  .has-menu .site-header__inner { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .has-menu .brand { min-width: 0; flex: 1 1 0; }
+  .has-menu .nav { display: none; width: 100%; }
+  .has-menu.is-open .nav { display: block; }
+  .has-menu .nav ul { flex-direction: column; margin: 8px 0 0; }
+}
+
 /* ===== Hero ===== */
 .hero { position: relative; overflow: hidden; background: var(--white); color: var(--ink); border-bottom: 1px solid var(--mist); padding: 48px var(--gutter) 52px; }
 .hero__inner { position: relative; display: flex; flex-direction: column; gap: 14px; }
@@ -356,7 +372,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
 <header class="site-header">
   <div class="site-header__inner container">
     <a class="brand" href="../index.html">Akira Inami Web Design</a>
-    <nav class="nav" aria-label="メインメニュー">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 6h16M4 12h16M4 18h16"/><path class="close" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="メインメニュー">
       <ul>
         <li><a href="../index.html">制作例</a></li>
         <li><a href="index.html" aria-current="page">料金・流れ</a></li>
@@ -662,6 +681,22 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy-800); out
     </ul>
   </div>
 </footer>
+
+<script>
+(function () {
+  var header = document.querySelector('.site-header');
+  var toggle = header.querySelector('.nav-toggle');
+  function set(open) {
+    header.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  header.classList.add('has-menu');
+  toggle.addEventListener('click', function () { set(!header.classList.contains('is-open')); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && header.classList.contains('is-open')) { set(false); toggle.focus(); }
+  });
+})();
+</script>
 
 </body>
 </html>

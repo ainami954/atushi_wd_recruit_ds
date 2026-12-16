@@ -123,9 +123,17 @@ img { max-width: 100%; display: block; }
 .btn-outline:active, .header-link:active { background: var(--navy-800); color: var(--white); }
 .btn-outline:focus-visible, .header-link:focus-visible { outline: 2px solid var(--navy-800); outline-offset: 0; }
 .header-actions { display: flex; flex: none; align-items: center; gap: 2px; }
-@media (max-width: 600px) {
-  .who-roman { display: none; }
-  .btn-outline, .header-link { padding: 0 10px; font-size: 12px; }
+/* ハンバーガーメニュー（767px以下） */
+.nav-toggle { display: none; }
+@media (max-width: 767px) {
+  .has-menu .nav-toggle { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: auto; padding: 0; border: 0; background: none; color: var(--navy-800); cursor: pointer; }
+  .nav-toggle svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .nav-toggle .close, .is-open .nav-toggle .bars { display: none; }
+  .is-open .nav-toggle .close { display: inline; }
+  .nav-toggle:focus-visible { outline: 2px solid var(--navy-800); outline-offset: 0; }
+  .has-menu .site-header-inner { flex-wrap: wrap; }
+  .has-menu .header-actions { display: none; width: 100%; flex-direction: column; align-items: stretch; }
+  .has-menu.is-open .header-actions { display: flex; }
 }
 @media (max-width: 480px) {
   .site-header-inner { gap: 8px; }
@@ -236,7 +244,10 @@ h1 {
       <span class="who-name">井波　聡</span><!-- ★1 -->
       <span class="who-roman">Akira Inami</span>
     </div>
-    <nav class="header-actions">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 6h16M4 12h16M4 18h16"/><path class="close" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <nav class="header-actions" id="site-nav" aria-label="メインメニュー">
       <a class="header-link" href="pricing/index.html">料金・流れ</a>
       <a class="btn-outline" href="contact/index.html">お問い合わせ</a>
     </nav>
@@ -370,5 +381,20 @@ h1 {
   </div>
 </footer>
 
+<script>
+(function () {
+  var header = document.querySelector('.site-header');
+  var toggle = header.querySelector('.nav-toggle');
+  function set(open) {
+    header.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  header.classList.add('has-menu');
+  toggle.addEventListener('click', function () { set(!header.classList.contains('is-open')); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && header.classList.contains('is-open')) { set(false); toggle.focus(); }
+  });
+})();
+</script>
 </body>
 </html>
